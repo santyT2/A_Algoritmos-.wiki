@@ -1,6 +1,3 @@
-Aquí tienes un resumen sobre algoritmia elemental, que cubre los principios fundamentales y conceptos clave:
-
----
 
 # **Algoritmia Elemental: Fundamentos y Aplicaciones**
 
