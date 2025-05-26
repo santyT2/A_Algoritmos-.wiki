@@ -32,7 +32,7 @@ para i ← 1 hasta n - 1 hacer
 
 ![447466218-da8674ce-a6d6-4110-9d75-f06627fde032](https://github.com/user-attachments/assets/0f6bf6cd-d00f-4833-b42b-61e3f090afa3)
 
-# TALLER 4
+# TALLER 3
 
 ![447466530-63592516-de95-4e9a-83a1-a2503a20f581](https://github.com/user-attachments/assets/0c9cf8b6-c6e8-4e21-a7a3-38d622bfd431)
 
@@ -112,7 +112,7 @@ public class MergeSortExample {
 }
 ```
 
-TALLER 3 
+#TALLER 4
 
 ![447469521-c76fdf1c-83ed-4acd-90df-6edbabd75a64](https://github.com/user-attachments/assets/e379f036-857e-467a-99f2-c8c8e33f70f3)
 ```JAVA
@@ -131,13 +131,13 @@ public class Solucion {
 }
 ```
 
-#TALLER 4 
+#TALLER 5
 
 ![447470453-ed4397f8-8073-4cf8-869a-b4b9abd48721](https://github.com/user-attachments/assets/36a01ab8-38ca-4a19-8478-c76902348fd7)
 
 
 
-#TALLER 5 
+#TALLER 6
 
 ```JAVA
 public class FibonacciIterativo {
@@ -162,7 +162,7 @@ Ecuacion general
 
 [ F(n) = F(n-1) + F(n-2) ]
 
-#TALLER 6 
+#TALLER 7
 
 ![447474294-d79845db-8704-4c50-b642-9bbf13a433a7](https://github.com/user-attachments/assets/e666538c-ab48-41f2-b8f6-61a297292882)
 
