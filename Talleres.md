@@ -112,7 +112,7 @@ public class MergeSortExample {
 }
 ```
 
-#TALLER 4
+# TALLER 4
 
 ![447469521-c76fdf1c-83ed-4acd-90df-6edbabd75a64](https://github.com/user-attachments/assets/e379f036-857e-467a-99f2-c8c8e33f70f3)
 ```JAVA
@@ -131,13 +131,13 @@ public class Solucion {
 }
 ```
 
-#TALLER 5
+# TALLER 5
 
 ![447470453-ed4397f8-8073-4cf8-869a-b4b9abd48721](https://github.com/user-attachments/assets/36a01ab8-38ca-4a19-8478-c76902348fd7)
 
 
 
-#TALLER 6
+# TALLER 6
 
 ```JAVA
 public class FibonacciIterativo {
@@ -162,7 +162,7 @@ Ecuacion general
 
 [ F(n) = F(n-1) + F(n-2) ]
 
-#TALLER 7
+# TALLER 7
 
 ![447474294-d79845db-8704-4c50-b642-9bbf13a433a7](https://github.com/user-attachments/assets/e666538c-ab48-41f2-b8f6-61a297292882)
 
