@@ -32,11 +32,11 @@ para i ← 1 hasta n - 1 hacer
 
 ![447466218-da8674ce-a6d6-4110-9d75-f06627fde032](https://github.com/user-attachments/assets/0f6bf6cd-d00f-4833-b42b-61e3f090afa3)
 
-# TALLER 3
+# Taller : Codificación de algoritmo
 
 ![447466530-63592516-de95-4e9a-83a1-a2503a20f581](https://github.com/user-attachments/assets/0c9cf8b6-c6e8-4e21-a7a3-38d622bfd431)
 
-Tasformado a codigo Java
+CODIFICADO
 ```java
 // Algoritmo Merge Sort para ordenar un arreglo de números en Java
 public class MergeSortExample {
