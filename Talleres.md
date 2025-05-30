@@ -173,6 +173,47 @@ Ecuacion general
 ![447480520-9b102b9f-ed17-427f-bf9a-682c96f1c23a](https://github.com/user-attachments/assets/8c45bc58-de10-4ad1-b4f0-43cfbdf3f0a1)
 
 
+# TALLER 8 
+![image](https://github.com/user-attachments/assets/5c3487d5-26fb-4602-86d3-b9bf1b266efa)
+
+'''JAVA
+Complejidad Asintótica
+Parte 1
+
+Sean:
+f(n) = n^3 + 9n^2 log n    y    g(n) = n^2 log n
+
+1. Comprobar si f(n) ∈ O(g(n))
+
+f(n)/g(n) = (n^3 + 9n^2 log n)/(n^2 log n) = n/log n + 9
+
+lim (n→∞) (n / log n + 9) = ∞ → f(n) ∉ O(g(n))
+
+2. Comprobar si f(n) ∈ O(n^2)
+
+f(n)/n^2 = (n^3 + 9n^2 log n)/n^2 = n + 9 log n
+
+lim (n→∞) (n + 9 log n) = ∞ → f(n) ∉ O(n^2)
+
+Parte 2
+
+Sean:
+f(n) = 2^n     y     g(n) = 2^{2n}
+
+1. Comprobar si f(n) ∈ O(g(n))
+
+f(n)/g(n) = 2^n / 2^{2n} = 2^{-n}
+
+lim (n→∞) 2^{-n} = 0 → f(n) ∈ O(g(n))
+
+2. Comprobar si g(n) ∈ O(f(n))
+
+g(n)/f(n) = 2^{2n} / 2^n = 2^n
+
+lim (n→∞) 2^n = ∞ → g(n) ∉ O(f(n))
+'''
+
+
 
 
 
