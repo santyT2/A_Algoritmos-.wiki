@@ -176,7 +176,8 @@ Ecuacion general
 # Taller: Análisis de algoritmos - Regla del límite
 ![image](https://github.com/user-attachments/assets/5c3487d5-26fb-4602-86d3-b9bf1b266efa)
 
-```JAVA
+```java
+
 Complejidad Asintótica
 Parte 1
 
@@ -211,7 +212,7 @@ lim (n→∞) 2^{-n} = 0 → f(n) ∈ O(g(n))
 g(n)/f(n) = 2^{2n} / 2^n = 2^n
 
 lim (n→∞) 2^n = ∞ → g(n) ∉ O(f(n))
-```
+```java
 
 
 
