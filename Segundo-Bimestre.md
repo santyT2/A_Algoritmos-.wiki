@@ -1,15 +1,30 @@
-# ALGPRITMOS VORACES
+# ALGoRITMOS VORACES
 
-### DESCRIPCION
+### Descripcion
 Los algoritmos voraces resuelven problemas tomando decisiones **localmente óptimas** en cada paso, con la esperanza de que estas conduzcan a una solución global óptima. No reconsideran decisiones anteriores.
 
-### CARACTERISTICAS
+### Caracteristicas
 - **Selección local óptima**: Elige la mejor opción disponible en cada etapa.
 - **No retroceso**: Una vez tomada una decisión, no se modifica.
 - **Eficiencia computacional**: Suelen ser rápidos y fáciles de implementar.
 - **Aplicación limitada**: No garantizan siempre la solución óptima.
 
+```pyton
+ORDENAR items POR valor/peso DECRECIENTE
 
+INICIALIZAR total ← 0
+
+PARA CADA item EN items
+    SI capacidad ≥ item.peso
+        RESTAR item.peso DE capacidad
+        SUMAR item.valor A total
+    SINO
+        total ← total + (item.valor * capacidad/item.peso)
+        TERMINAR CICLO
+
+RETORNAR total
+
+```
 
 # GRAFOS NO DIRIJIDOS 
 
@@ -74,6 +89,19 @@ O((V + E) log V) usando heap binario.
 - Ordenamiento por mezcla (Merge Sort)
 - Multiplicación de enteros grandes (Karatsuba)
 - Búsqueda binaria
+```pyton
+FUNCIÓN dijkstra(grafo, origen)
+    INICIALIZAR distancias como infinito
+    dist[origen] ← 0
+    INICIALIZAR conjuntoVisitado vacío
+
+    REPETIR n veces:
+        u ← nodo no visitado con menor distancia
+        MARCAR u como visitado
+        PARA CADA vecino v DE u
+            SI existe arista u→v Y dist[u] + peso(u,v) < dist[v]
+                dist[v] ← dist[u] + peso(u,v)
+```
 
 ## KUSKAL  
 
@@ -86,8 +114,27 @@ Algoritmo voraz que construye un **árbol de expansión mínima** en un grafo po
 - **Evita ciclos**.
 - **Complejidad**: O(E log E), donde E es el número de aristas.
 
+```pyton
+ORDENAR aristas por peso ASCENDENTE
 
-# BUSQUEDA VINARIA 
+INICIALIZAR conjuntosDisjuntos para cada nodo
+
+PARA CADA arista (u, v) EN orden
+    SI find(u) ≠ find(v)
+        AGREGAR arista al árbol
+        UNION(u, v)
+
+FUNCIÓN find(x)
+    SI padre[x] ≠ x
+        padre[x] ← find(padre[x])
+    RETORNAR padre[x]
+
+FUNCIÓN union(x, y)
+    padre[find(x)] ← find(y)
+```
+
+
+# BUSQUEDA BINARIA 
 
 ### Propósito:  
 Buscar eficientemente un elemento en un arreglo ordenado.
@@ -96,6 +143,24 @@ Buscar eficientemente un elemento en un arreglo ordenado.
 1. Calcular el índice medio.
 2. Comparar el valor buscado con el elemento medio.
 3. Reducir el espacio de búsqueda a la mitad.
+
+```pyton
+FUNCIÓN busquedaBinaria(arr, objetivo)
+    izq ← 0
+    der ← longitud(arr) - 1
+
+    MIENTRAS izq ≤ der
+        medio ← (izq + der) / 2
+        SI arr[medio] == objetivo
+            RETORNAR medio
+        SI arr[medio] < objetivo
+            izq ← medio + 1
+        SINO
+            der ← medio - 1
+
+RETORNAR -1 (no encontrado)
+
+```
 
 ### Ejemplo en SQL (simulado):
 ```sql
@@ -110,7 +175,19 @@ Buscar eficientemente un elemento en un arreglo ordenado.
 ### Algoritmos destacados:
 - **Merge Sort:** Divide el arreglo, ordena cada mitad y las fusiona.
 - **Quick Sort:** Elige un pivote, particiona y ordena recursivamente.
-
+```pyton
+FUNCIÓN quickSort(arr, izq, der)
+    SI izq < der
+        pivote ← arr[der]
+        i ← izq - 1
+        PARA j DESDE izq HASTA der - 1
+            SI arr[j] ≤ pivote
+                i ← i + 1
+                INTERCAMBIAR arr[i] con arr[j]
+        INTERCAMBIAR arr[i+1] con arr[der]
+        quickSort(arr, izq, i)
+        quickSort(arr, i+2, der)
+```
 **Ejemplo aplicado:**
 ```sql
 -- Ordenar registros por fecha de reporte
