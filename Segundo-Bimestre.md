@@ -36,7 +36,7 @@ Un grafo no dirigido es una estructura compuesta por vértices conectados por ar
 - **Matriz de adyacencia simétrica**.
 - **Aplicaciones**: Redes sociales, mapas de carreteras, conectividad física.
 
-# Grafos Dirigidos
+# GRAFOS DIRIJIDOS
 
 ### Descripción
 Un grafo dirigido (o dígrafo) tiene aristas con **orientación definida**, representando relaciones **asimétricas** entre nodos.
@@ -79,7 +79,7 @@ Encuentra la ruta más corta desde un nodo origen a todos los demás en un grafo
 O((V + E) log V) usando heap binario.
 
 
-## ALGORITMO DIVIDE Y VENCERAS
+# ALGORITMO DIVIDE Y VENCERAS
 ### Estructura:
 1. **Dividir:** Separar el problema en subproblemas más pequeños.
 2. **Vencer:** Resolver cada subproblema (recursivamente o directamente).
@@ -89,6 +89,8 @@ O((V + E) log V) usando heap binario.
 - Ordenamiento por mezcla (Merge Sort)
 - Multiplicación de enteros grandes (Karatsuba)
 - Búsqueda binaria
+<img width="1066" height="213" alt="image" src="https://github.com/user-attachments/assets/e2854dfd-6500-447b-b622-a6c12d0115f4" />
+
 ```pyton
 FUNCIÓN dijkstra(grafo, origen)
     INICIALIZAR distancias como infinito
@@ -103,7 +105,8 @@ FUNCIÓN dijkstra(grafo, origen)
                 dist[v] ← dist[u] + peso(u,v)
 ```
 
-## KUSKAL  
+# KUSKAL  
+
 
 ### Descripción
 Algoritmo voraz que construye un **árbol de expansión mínima** en un grafo ponderado y conexo, seleccionando aristas de menor peso sin formar ciclos.
