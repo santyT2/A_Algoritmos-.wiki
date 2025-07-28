@@ -1,4 +1,4 @@
-# ALGoRITMOS VORACES
+# ALGORITMOS VORACES
 
 ### Descripcion
 Los algoritmos voraces resuelven problemas tomando decisiones **localmente óptimas** en cada paso, con la esperanza de que estas conduzcan a una solución global óptima. No reconsideran decisiones anteriores.
