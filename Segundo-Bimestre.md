@@ -219,3 +219,84 @@ for i in range(m):
 -- para modelos de datos matriciales.
 ```
 
+# TALLERES 
+ALGORIRMO VORAZ (greedy)
+
+```java
+función devolver cambio(n): conjunto de monedas
+    ""
+    ¡Da el cambío de n unidades utilizando el menor número posible de monedas. La constante C especifica las monedas disponibles)
+    ""
+    const C = (100, 25, 10, 5, 1)
+    S = [] (es un conjunto que contendrá la solución)
+    s = 0(s es la suma de los elementos de S)
+    mientras s != n hacer
+        x <- el mayor elemento de C tal que s + x <= n 
+        Si al no existe ese elemento entonces
+            devolver «no encuentro la solución»
+        S <- S + [moneda de valor x]
+        s <- s + x
+    devolver S
+```
+
+```java
+public class CambioMonedas {
+
+    public static List<Integer> devolverCambio(int n) {
+        int[] C = {100, 25, 10, 5, 1}; // monedas disponibles
+        List<Integer> S = new ArrayList<>(); // solución
+        int suma = 0;
+
+        while (suma != n) {
+            boolean encontrada = false;
+            for (int moneda : C) {
+                if (suma + moneda <= n) {
+                    S.add(moneda);
+                    suma += moneda;
+                    encontrada = true;
+                    break; // usamos la primera moneda válida (la más grande)
+                }
+            }
+            if (!encontrada) {
+                System.out.println("No encuentro la solución");
+                return null;
+            }
+        }
+
+        return S;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Ingrese una cantidad entera a cambiar: ");
+        int n = sc.nextInt();
+
+        List<Integer> resultado = devolverCambio(n);
+
+        if (resultado != null) {
+            System.out.println("Cambio devuelto con menor número de monedas:");
+            for (int moneda : resultado) {
+                System.out.print(moneda + " ");
+            }
+            System.out.println("\nTotal de monedas usadas: " + resultado.size());
+        }
+    }
+}
+```
+
+<img width="551" height="303" alt="image" src="https://github.com/user-attachments/assets/bd20c89e-aef3-4084-918f-f42e71a3af48" />
+
+# MARGE-SORT
+<img width="1066" height="213" alt="image" src="https://github.com/user-attachments/assets/5cfc46c4-a4cb-4a83-b2ad-acf4e4180da9" />
+
+<img width="656" height="389" alt="image" src="https://github.com/user-attachments/assets/d4d641eb-4a88-4a42-9a31-b4af0f18565b" />
+
+
+
+# MULTIPLICACION DE MATRICES 
+ 
+<img width="1328" height="347" alt="image" src="https://github.com/user-attachments/assets/79428fb6-21a2-45cc-98ca-cb190cac2002" />
+
+
+
+
