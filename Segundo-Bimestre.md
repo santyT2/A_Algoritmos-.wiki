@@ -220,7 +220,8 @@ for i in range(m):
 ```
 
 # TALLERES 
-ALGORIRMO VORAZ (greedy)
+
+## ALGORIRMO VORAZ (greedy)
 
 ```java
 función devolver cambio(n): conjunto de monedas
@@ -286,16 +287,170 @@ public class CambioMonedas {
 
 <img width="551" height="303" alt="image" src="https://github.com/user-attachments/assets/bd20c89e-aef3-4084-918f-f42e71a3af48" />
 
-# MARGE-SORT
+## MARGE-SORT
 <img width="1066" height="213" alt="image" src="https://github.com/user-attachments/assets/5cfc46c4-a4cb-4a83-b2ad-acf4e4180da9" />
 
 <img width="656" height="389" alt="image" src="https://github.com/user-attachments/assets/d4d641eb-4a88-4a42-9a31-b4af0f18565b" />
 
 
 
-# MULTIPLICACION DE MATRICES 
+## MULTIPLICACION DE MATRICES 
  
 <img width="1328" height="347" alt="image" src="https://github.com/user-attachments/assets/79428fb6-21a2-45cc-98ca-cb190cac2002" />
+
+
+## Aplicación encontrar el árbol de recubrimiento mínimo a partir de un grafo no dirigido
+
+```java
+public class PrimGrafos {
+
+    static int V = 5; // Número de vértices
+    static int[][] grafo = {
+        {0, 2, 0, 6, 0},
+        {2, 0, 3, 8, 5},
+        {0, 3, 0, 0, 7},
+        {6, 8, 0, 0, 9},
+        {0, 5, 7, 9, 0}
+    };
+
+    static boolean[] visitado = new boolean[V];
+    static int[] padres = new int[V];
+    static int[] key = new int[V];
+
+    public static void main(String[] args) {
+        for (int i = 0; i < V; i++) {
+            key[i] = Integer.MAX_VALUE;
+            padres[i] = -1;
+        }
+
+        key[0] = 0; // Comenzamos desde el nodo 0
+
+        System.out.println("Ejecución paso a paso del algoritmo de Prim (recursivo):");
+        primRecursivo();
+
+        // Mostrar resultado final
+        System.out.println("\nÁrbol de Recubrimiento Mínimo:");
+        int pesoTotal = 0;
+        for (int i = 1; i < V; i++) {
+            System.out.println("Arista: " + padres[i] + " - " + i + " | Peso: " + grafo[i][padres[i]]);
+            pesoTotal += grafo[i][padres[i]];
+        }
+        System.out.println("Peso total: " + pesoTotal);
+    }
+
+    static void primRecursivo() {
+        int u = minKey();
+        if (u == -1) {
+            return; // Todos visitados
+        }
+        visitado[u] = true;
+        System.out.println("Nodo seleccionado: " + u);
+
+        // Revisamos los vecinos
+        for (int v = 0; v < V; v++) {
+            if (grafo[u][v] != 0 && !visitado[v] && grafo[u][v] < key[v]) {
+                key[v] = grafo[u][v];
+                padres[v] = u;
+                System.out.println("   Se actualiza el padre de " + v + " a " + u + " con peso " + grafo[u][v]);
+            }
+        }
+
+        primRecursivo(); // llamada recursiva
+    }
+
+    static int minKey() {
+        int min = Integer.MAX_VALUE, minIndex = -1;
+        for (int v = 0; v < V; v++) {
+            if (!visitado[v] && key[v] < min) {
+                min = key[v];
+                minIndex = v;
+            }
+        }
+        return minIndex;
+    }
+}
+```
+<img width="351" height="365" alt="image" src="https://github.com/user-attachments/assets/e191956b-9076-4e6a-b9f5-a95c82109bd0" />
+
+## Aplicación para determinar el camino mínimo a partir de un grafo dirigido
+
+```java
+public class Dijkstra {
+
+    static final int INF = Integer.MAX_VALUE;
+
+    // Aplica el algoritmo de Dijkstra desde un nodo origen
+    public static void dijkstra(int[][] grafo, int origen) {
+        int V = grafo.length;
+        int[] distancia = new int[V];         // Guarda las distancias mínimas
+        boolean[] visitado = new boolean[V];  // Marca los nodos visitados
+
+        Arrays.fill(distancia, INF);          
+// Inicializa todas las distancias en infinito
+        distancia[origen] = 0;
+
+        for (int count = 0; count < V - 1; count++) {
+            int u = minDistancia(distancia, visitado);
+            if (u == -1) {
+                break;
+            }
+            visitado[u] = true;
+
+            // Actualiza distancias de nodos adyacentes no visitados
+            for (int v = 0; v < V; v++) {
+                if (!visitado[v] && grafo[u][v] != 0 && distancia[u] != INF
+                        && distancia[u] + grafo[u][v] < distancia[v]) {
+                    distancia[v] = distancia[u] + grafo[u][v];
+                }
+            }
+        }
+
+        mostrarResultado(distancia, origen);
+    }
+
+    // Encuentra el nodo con menor distancia aún no visitado
+    static int minDistancia(int[] dist, boolean[] visitado) {
+        int min = INF, min_index = -1;
+
+        for (int v = 0; v < dist.length; v++) {
+            if (!visitado[v] && dist[v] <= min) {
+                min = dist[v];
+                min_index = v;
+            }
+        }
+
+        return min_index;
+    }
+
+    // Imprime las distancias desde el nodo origen
+    static void mostrarResultado(int[] dist, int origen) {
+        System.out.println("Distancias mínimas desde el nodo " + origen + ":");
+        for (int i = 0; i < dist.length; i++) {
+            if (dist[i] == INF) {
+                System.out.println("Hacia " + i + " => ∞ (no alcanzable)");
+            } else {
+                System.out.println("Hacia " + i + " => " + dist[i]);
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        // Grafo dirigido representado como matriz de adyacencia
+        int[][] grafo = {
+            {0, 10, 0, 30, 100},
+            {0, 0, 50, 0, 0},
+            {0, 0, 0, 0, 10},
+            {0, 0, 20, 0, 60},
+            {0, 0, 0, 0, 0}
+        };
+
+        int origen = 0;
+        dijkstra(grafo, origen);
+    }
+}
+```
+<img width="336" height="164" alt="image" src="https://github.com/user-attachments/assets/e70283af-62ad-4895-b47a-7d5e0e91beca" />
+
 
 
 
